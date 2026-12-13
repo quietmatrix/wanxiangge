@@ -1,0 +1,47 @@
+{
+  "id": "example-hello",
+  "name": "示例问候插件",
+  "version": "0.2.0",
+  "description": "插件系统示例：工具、命令、按钮和配置。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [],
+  "provides": ["tools", "commands", "ui"],
+  "permissions": ["read"],
+  "config": {
+    "prefix": "你好"
+  },
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "prefix": {
+        "type": "string",
+        "title": "问候前缀",
+        "default": "你好",
+        "description": "hello_echo 工具使用的前缀"
+      }
+    },
+    "required": ["prefix"]
+  },
+  "ui": {
+    "buttons": [
+      {
+        "id": "example-open",
+        "label": "示例插件",
+        "icon": "🧩",
+        "placement": "sidebar",
+        "action": "open_panel",
+        "panel_id": "console-plugin-demo"
+      },
+      {
+        "id": "example-ping",
+        "label": "Ping 插件",
+        "icon": "📡",
+        "placement": "toolbar",
+        "action": "plugin_action",
+        "plugin_action": "ping",
+        "permission": "read"
+      }
+    ]
+  }
+}

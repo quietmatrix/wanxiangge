@@ -1,0 +1,56 @@
+{
+  "id": "system-declarative-model",
+  "name": "声明式模型调用系统",
+  "version": "0.1.0",
+  "description": "系统级插件：用 JSON 声明模型调用模板，供工具、其他插件和控制台复用。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "system": true,
+  "requires": [],
+  "provides": ["ui", "model-calls"],
+  "permissions": ["read", "network"],
+  "config": {
+    "calls": {
+      "summarize": {
+        "system": "你是一个简洁准确的总结助手。",
+        "prompt": "请用三句话总结下面的内容：\n{input}",
+        "temperature": 0.2
+      },
+      "classify": {
+        "system": "你是文本分类器，只输出一个分类名。",
+        "prompt": "把下面内容分类为：闲聊、提问、指令、其他。\n{input}",
+        "temperature": 0.0
+      }
+    }
+  },
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "calls": {
+        "type": "object",
+        "title": "模型调用声明",
+        "description": "name -> {system, prompt, temperature}"
+      }
+    }
+  },
+  "ui": {
+    "tabs": [
+      {
+        "id": "declarative-model",
+        "title": "模型调用",
+        "icon": "🧠",
+        "panel": "declarative-model-panel"
+      }
+    ],
+    "panels": [
+      {
+        "id": "declarative-model-panel",
+        "title": "声明式模型调用系统",
+        "description": "声明调用模板、测试调用、保存配置。",
+        "html": "ui/panel.html",
+        "css": "ui/panel.css",
+        "script": "ui/panel.js"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "knowledge",
+  "name": "知识库",
+  "version": "0.1.0",
+  "description": "舰船知识库检索入口",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [
+    "napcat-backend"
+  ],
+  "provides": [
+    "tools",
+    "ui"
+  ],
+  "permissions": [
+    "read",
+    "files"
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "knowledge-panel",
+        "title": "知识库",
+        "description": "舰船知识库检索入口",
+        "layout": [
+          {
+            "type": "section",
+            "title": "知识库",
+            "badge": "P3 插件",
+            "children": [
+              {
+                "type": "text",
+                "name": "note",
+                "label": "状态",
+                "value": "舰船知识库检索入口"
+              },
+              {
+                "type": "button",
+                "label": "查看状态",
+                "action": "plugin_action",
+                "plugin_action": "status"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

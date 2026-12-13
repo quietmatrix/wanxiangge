@@ -1,0 +1,49 @@
+{
+  "id": "napcat-backend",
+  "name": "NapCat 后端",
+  "version": "0.1.0",
+  "description": "OneBot / NapCat 连接与健康状态",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [],
+  "provides": [
+    "tools",
+    "ui"
+  ],
+  "permissions": [
+    "read",
+    "network"
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "napcat-backend-panel",
+        "title": "NapCat 后端",
+        "description": "OneBot / NapCat 连接与健康状态",
+        "layout": [
+          {
+            "type": "section",
+            "title": "NapCat 后端",
+            "badge": "P3 插件",
+            "children": [
+              {
+                "type": "text",
+                "name": "note",
+                "label": "状态",
+                "value": "OneBot / NapCat 连接与健康状态"
+              },
+              {
+                "type": "button",
+                "label": "查看状态",
+                "action": "plugin_action",
+                "plugin_action": "status"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "system": true
+}

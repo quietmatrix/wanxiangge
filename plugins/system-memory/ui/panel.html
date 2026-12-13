@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>记忆系统</title></head>
+<body>
+  <div class="mv-shell">
+    <header class="mv-hero">
+      <div class="mv-brand">
+        <div class="mv-sigil" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="mv-kicker">SYSTEM PLUGIN <i>/</i> MEMORY VAULT</div>
+          <h1>记忆系统</h1>
+          <p id="mvStats">正在连接记忆档案…</p>
+        </div>
+      </div>
+      <div class="mv-actions">
+        <button id="mvBtnDiary" class="mv-btn"><b>✎</b> 写昨天日记</button>
+        <button id="mvBtnDream" class="mv-btn primary"><b>☾</b> 做一次梦</button>
+      </div>
+    </header>
+
+    <section class="mv-metrics">
+      <article class="mv-metric">
+        <div class="mv-metric-icon">◈</div>
+        <div><b id="mvFrag">—</b><span>记忆片段</span></div>
+        <i class="mv-spark s1"></i>
+      </article>
+      <article class="mv-metric">
+        <div class="mv-metric-icon">⌁</div>
+        <div><b id="mvLink">—</b><span>串线关联</span></div>
+        <i class="mv-spark s2"></i>
+      </article>
+      <article class="mv-metric">
+        <div class="mv-metric-icon">▤</div>
+        <div><b id="mvDiary">—</b><span>日记</span></div>
+        <i class="mv-spark s3"></i>
+      </article>
+      <article class="mv-metric">
+        <div class="mv-metric-icon">☾</div>
+        <div><b id="mvDream">—</b><span>梦境</span></div>
+        <i class="mv-spark s4"></i>
+      </article>
+    </section>
+
+    <div class="mv-workspace">
+      <nav class="mv-nav" aria-label="记忆档案分类">
+        <div class="mv-nav-head">档案分类</div>
+        <button class="mv-nav-item active" data-tab="raw">
+          <span class="mv-nav-glyph">▸</span>
+          <span><b>原文</b><small>RAW ARCHIVE</small></span>
+        </button>
+        <button class="mv-nav-item" data-tab="mem">
+          <span class="mv-nav-glyph">◇</span>
+          <span><b>记忆</b><small>FRAGMENTS</small></span>
+        </button>
+        <button class="mv-nav-item" data-tab="diary">
+          <span class="mv-nav-glyph">▤</span>
+          <span><b>日记</b><small>DIARY</small></span>
+        </button>
+        <button class="mv-nav-item" data-tab="dream">
+          <span class="mv-nav-glyph">☾</span>
+          <span><b>梦境</b><small>DREAMS</small></span>
+        </button>
+        <div class="mv-nav-foot">
+          <span>LOCAL MEMORY</span>
+          <i></i>
+          <span>NO CLOUD</span>
+        </div>
+      </nav>
+
+      <main class="mv-main">
+        <section id="mvPanelRaw" class="mv-panel active">
+          <div class="mv-panel-head">
+            <div>
+              <div class="mv-eyebrow">RAW ARCHIVE / 检索真实原文</div>
+              <h2>原文档案</h2>
+            </div>
+            <span class="mv-chip">只读 · 本地</span>
+          </div>
+          <div class="mv-filter">
+            <label class="mv-field grow">
+              <span>会话 ID</span>
+              <input id="rawConv" placeholder="group:1136151973">
+            </label>
+            <label class="mv-field">
+              <span>日期</span>
+              <input id="rawDate" placeholder="YYYY-MM-DD">
+            </label>
+            <label class="mv-field grow">
+              <span>关键词</span>
+              <input id="rawQuery" placeholder="输入关键词">
+            </label>
+            <button id="rawGo" class="mv-btn accent">读取原文</button>
+          </div>
+          <div id="rawResult" class="mv-reader">
+            <div class="mv-empty">
+              <div class="mv-empty-ring">▸</div>
+              <b>等待检索</b>
+              <span>选择会话或日期后读取真实聊天原文</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="mvPanelMem" class="mv-panel" hidden>
+          <div class="mv-panel-head">
+            <div>
+              <div class="mv-eyebrow">FRAGMENTS / 事件记忆</div>
+              <h2>记忆片段</h2>
+            </div>
+            <span class="mv-chip">全文检索</span>
+          </div>
+          <div class="mv-filter">
+            <label class="mv-field grow">
+              <span>检索词</span>
+              <input id="memQuery" placeholder="人物、事件、关键词…">
+            </label>
+            <button id="memGo" class="mv-btn accent">搜索记忆</button>
+          </div>
+          <div id="memResult" class="mv-list">
+            <div class="mv-empty">
+              <div class="mv-empty-ring">◇</div>
+              <b>还没有检索</b>
+              <span>搜索记忆片段，查看事件时间与来源会话</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="mvPanelDiary" class="mv-panel" hidden>
+          <div class="mv-panel-head">
+            <div>
+              <div class="mv-eyebrow">DIARY / 每日回忆</div>
+              <h2>日记</h2>
+            </div>
+            <span class="mv-chip">注入上下文</span>
+          </div>
+          <div class="mv-split">
+            <div id="diaryList" class="mv-index">
+              <div class="mv-empty small"><b>暂无日记</b><span>等待第一次自动整理</span></div>
+            </div>
+            <article class="mv-doc">
+              <div id="diaryMeta" class="mv-doc-meta">选择左侧日记</div>
+              <div id="diaryReader" class="mv-doc-body">
+                <div class="mv-empty">
+                  <div class="mv-empty-ring">▤</div>
+                  <b>日记阅读区</b>
+                  <span>左侧选择日期，阅读当天记忆整理</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="mvPanelDream" class="mv-panel" hidden>
+          <div class="mv-panel-head">
+            <div>
+              <div class="mv-eyebrow">DREAMS / 事件串线</div>
+              <h2>梦境</h2>
+            </div>
+            <span class="mv-chip">关联非事实</span>
+          </div>
+          <div class="mv-split">
+            <div id="dreamList" class="mv-index">
+              <div class="mv-empty small"><b>暂无梦境</b><span>空闲时会自动串线</span></div>
+            </div>
+            <article class="mv-doc">
+              <div id="dreamMeta" class="mv-doc-meta">选择左侧梦境</div>
+              <div id="dreamReader" class="mv-doc-body">
+                <div class="mv-empty">
+                  <div class="mv-empty-ring">☾</div>
+                  <b>梦境阅读区</b>
+                  <span>梦境用于连接不同时间的事件，不是事实</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

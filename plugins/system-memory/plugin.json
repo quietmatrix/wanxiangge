@@ -1,0 +1,54 @@
+{
+  "id": "system-memory",
+  "name": "记忆系统",
+  "version": "0.1.0",
+  "description": "系统级插件：原文、事件记忆、日记、做梦串线。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "system": true,
+  "requires": ["napcat-backend"],
+  "provides": ["ui", "memory"],
+  "permissions": ["read", "network"],
+  "config": {
+    "enabled": true,
+    "include_private": true,
+    "diary_enabled": true,
+    "diary_time": "03:30",
+    "dream_enabled": true,
+    "dream_idle_minutes": 45,
+    "dream_cooldown_hours": 6,
+    "recall_chars": 1200
+  },
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "enabled": {"type": "boolean", "title": "启用记忆"},
+      "diary_enabled": {"type": "boolean", "title": "启用日记"},
+      "diary_time": {"type": "string", "title": "写日记时间"},
+      "dream_enabled": {"type": "boolean", "title": "启用做梦"},
+      "dream_idle_minutes": {"type": "integer", "title": "空闲多少分钟做梦"},
+      "dream_cooldown_hours": {"type": "integer", "title": "梦境冷却小时"},
+      "recall_chars": {"type": "integer", "title": "回忆注入字数"}
+    }
+  },
+  "ui": {
+    "tabs": [
+      {
+        "id": "memory",
+        "title": "记忆",
+        "icon": "🧠",
+        "panel": "memory-panel"
+      }
+    ],
+    "panels": [
+      {
+        "id": "memory-panel",
+        "title": "记忆系统",
+        "description": "原文、记忆、日记、梦境。",
+        "html": "ui/panel.html",
+        "css": "ui/panel.css",
+        "script": "ui/panel.js"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "voice",
+  "name": "语音",
+  "version": "0.1.0",
+  "description": "语音合成与语音发送能力",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [
+    "napcat-backend"
+  ],
+  "provides": [
+    "tools",
+    "ui"
+  ],
+  "permissions": [
+    "read",
+    "send"
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "voice-panel",
+        "title": "语音",
+        "description": "语音合成与语音发送能力",
+        "layout": [
+          {
+            "type": "section",
+            "title": "语音",
+            "badge": "P3 插件",
+            "children": [
+              {
+                "type": "text",
+                "name": "note",
+                "label": "状态",
+                "value": "语音合成与语音发送能力"
+              },
+              {
+                "type": "button",
+                "label": "查看状态",
+                "action": "plugin_action",
+                "plugin_action": "status"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

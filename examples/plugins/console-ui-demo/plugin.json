@@ -1,0 +1,24 @@
+{
+  "id": "console-ui-demo",
+  "name": "控制台插件示例",
+  "version": "0.2.0",
+  "description": "通过 ui.panels 和 ui.scripts 向控制台贡献可交互面板。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [],
+  "provides": ["ui"],
+  "permissions": [],
+  "config": {},
+  "ui": {
+    "scripts": ["ui/script.js"],
+    "panels": [
+      {
+        "id": "console-plugin-demo",
+        "title": "控制台插件示例",
+        "description": "这个面板来自 experimental/plugins/console-ui-demo/ui。",
+        "html": "ui/panel.html",
+        "css": "ui/panel.css"
+      }
+    ]
+  }
+}

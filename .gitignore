@@ -1,0 +1,32 @@
+# 这些是你自己的东西，绝对不要提交
+config.ini
+data/
+*.log
+# MQTT 指令签名密钥（手机端与 bridge 共用）
+mqtt_hmac.key
+# MQTT 桥配置（含巴法云 uid / 密钥）
+mqtt-bridge.ini
+
+# ---- 账号清单与实例数据 ----
+# 账号清单里有账号名和配置路径，属于个人数据；发布版由用户首次运行生成。
+实例/accounts.ini
+# 删除账号时移到这里（可逆，不是真删）
+实例/已删除/
+# 每个账号的配置、聊天记录、人格、知识库都是个人的
+实例/*/config.ini
+实例/*/data/
+实例/*/群要求/
+实例/*/快捷回复/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store

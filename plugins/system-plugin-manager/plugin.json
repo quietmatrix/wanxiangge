@@ -1,0 +1,33 @@
+{
+  "id": "system-plugin-manager",
+  "name": "插件管理",
+  "version": "0.1.0",
+  "description": "系统级插件：提供独立插件管理页面，启动时必加载。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "system": true,
+  "requires": [],
+  "provides": ["ui", "manager"],
+  "permissions": ["read", "manage", "files"],
+  "config": {},
+  "ui": {
+    "tabs": [
+      {
+        "id": "plugin-manager",
+        "title": "插件管理",
+        "icon": "🧩",
+        "panel": "plugin-manager-panel"
+      }
+    ],
+    "panels": [
+      {
+        "id": "plugin-manager-panel",
+        "title": "插件管理",
+        "description": "安装、启停、配置、权限和日志。",
+        "html": "ui/manager.html",
+        "css": "ui/manager.css",
+        "script": "ui/manager.js"
+      }
+    ]
+  }
+}

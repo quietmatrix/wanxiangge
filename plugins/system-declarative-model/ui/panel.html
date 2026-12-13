@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>声明式模型调用</title></head>
+<body>
+  <div class="dm-wrap">
+    <div class="dm-kicker">SYSTEM PLUGIN</div>
+    <h1>声明式模型调用系统</h1>
+    <p>用 JSON 声明模型调用模板，工具和其他插件都可以按名称调用。</p>
+
+    <div class="dm-grid">
+      <section>
+        <h2>调用声明</h2>
+        <textarea id="dmConfig" spellcheck="false"></textarea>
+        <div class="dm-actions">
+          <button id="dmSave" class="dm-btn primary">保存配置</button>
+          <button id="dmReload" class="dm-btn ghost">重新读取</button>
+        </div>
+        <div id="dmHint" class="dm-hint"></div>
+      </section>
+
+      <section>
+        <h2>测试调用</h2>
+        <label>调用名 <select id="dmName"></select></label>
+        <label>输入 <textarea id="dmInput" placeholder="输入要处理的文本"></textarea></label>
+        <button id="dmCall" class="dm-btn primary">调用模型</button>
+        <pre id="dmOutput" class="dm-output">等待调用…</pre>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

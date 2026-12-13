@@ -1,0 +1,29 @@
+/* ============================================================
+   明镜台 · 控制台自定义皮肤
+   ------------------------------------------------------------
+   这个文件在 style.css / skin.css 之后加载，优先级最高。
+   只改这个文件即可换肤，不需要动主样式。
+
+   常用颜色变量（在 :root 里覆盖）：
+     --amber  主强调色/按钮/标题
+     --blue   次强调色/链接
+     --bg     页面背景
+     --panel  面板背景
+     --line   分割线
+     --text   主文字
+     --muted  次要文字
+
+   示例：
+   :root {
+     --amber: #7dd3fc;
+     --blue: #f0abfc;
+   }
+   body { letter-spacing: .2px; }
+   .chat-bubble.md strong { color: #a7f3d0; }
+
+   控制台对话的关键选择器：
+   .chat-mask / .chat-stage / .chat-shell
+   .chat-top / .chat-brand / .chat-side
+   .chat-item / .chat-bubble / .chat-bubble.md
+   .chat-composer / .chat-send
+   ============================================================ */

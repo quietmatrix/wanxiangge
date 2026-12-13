@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万象阁 · 明镜台 「alphaV0.2.0」</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="custom.css">
+</head>
+<body>
+
+<div id="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header>
+  <div class="brand">明镜台 <span class="brand-ver">「alphaV0.2.0」</span></div>
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-tab active" data-page="console">控制台</button>
+    <button class="nav-tab" data-page="relations">关系网</button>
+  </nav>
+  <div class="who">
+    <span class="dot" id="whoDot"></span>
+    <span id="whoName">…</span>
+    <span class="muted" id="whoState">· 加载中</span>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn primary" id="btnStart">▶ 启动</button>
+  <button class="btn danger" id="btnStop">■ 停止</button>
+</header>
+
+<div class="toolbar">
+  <span class="toolbar-label">LINK</span>
+  <button class="btn sm ghost" id="btnSync">一键同步</button>
+  <button class="btn sm ghost" id="btnConfig">修改配置</button>
+  <button class="btn sm ghost" id="btnKnowledge">📚 知识库</button>
+  <button class="btn sm ghost" id="btnInstruction">✉ 发指令</button>
+  <span id="pluginToolbar" class="plugin-toolbar"></span>
+  <span class="spacer"></span>
+  <button class="btn sm ghost" id="motionBtn">✦ 背景：动态</button>
+  <button class="btn sm ghost" id="glassBtn">◫ 玻璃：全开</button>
+  <button class="btn sm ghost" id="themeBtn">◐ 主题</button>
+</div>
+
+<main>
+  <!-- 左栏 -->
+  <div class="col">
+    <div id="pluginLeftWidgets" class="plugin-widget-zone"></div>
+    <div class="card">
+      <div class="card-h">账号 <span class="count" id="accCount">0</span>
+        <span class="right"><button class="btn sm ghost" id="btnAccounts">＋ 管理</button></span>
+      </div>
+      <div class="card-b tight" id="accounts"></div>
+    </div>
+    <div class="card">
+      <div class="card-h">快捷入口</div>
+      <div class="card-b" style="display:flex;flex-direction:column;gap:6px">
+        <div class="muted" id="bridgeState" style="padding:2px 8px">Bridge：—</div>
+        <button class="btn sm" style="justify-content:flex-start" id="btnBringUp" title="启动 Bridge，并拉起 Tulpa / OneBot">🚀 拉起服务</button>
+        <button class="btn sm" style="justify-content:flex-start" id="btnReq">👥 群要求…</button>
+        <button class="btn sm" style="justify-content:flex-start" id="btnFriend">💬 好友私聊…</button>
+        <button class="btn sm" style="justify-content:flex-start" id="btnQuick">⚡ 快捷回复…</button>
+        <button class="btn sm" style="justify-content:flex-start" id="btnChat">💬 控制台对话</button>
+        <button class="btn sm" style="justify-content:flex-start" id="btnPlugins">🧩 插件面板</button>
+        <div id="pluginSidebar" class="plugin-sidebar"></div>
+        <button class="btn sm" style="justify-content:flex-start;display:none" id="btnRepair">🔧 修复 SnowLuma 密码（仅 SnowLuma）</button>
+      </div>
+    </div>
+    <div id="pluginLeftBottomWidgets" class="plugin-widget-zone"></div>
+  </div>
+
+  <!-- 中栏 -->
+  <div class="col">
+    <div id="pluginMainWidgets" class="plugin-widget-zone"></div>
+    <div class="card">
+      <div class="card-h">接话的群 <span class="count" id="groupCount">已选 0</span>
+        <span class="right">
+          <button class="btn sm ghost" id="btnRefreshGroups">从 Tulpa 刷新</button>
+          <button class="btn sm ghost" id="btnClearGroups">全不选</button>
+          <button class="btn sm" id="btnSaveGroups">保存授权</button>
+        </span>
+      </div>
+      <div class="card-b tight groups" id="groups"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">运行状态</div>
+      <div class="card-b">
+        <div class="stats">
+          <div class="stat"><div class="k">运行状态</div><div class="v" id="statRun">停止</div></div>
+          <div class="stat"><div class="k">群数</div><div class="v" id="statGroups">0</div></div>
+          <div class="stat"><div class="k">注入上下文</div><div class="v" id="statCtx">12 <span>条</span></div></div>
+          <div class="stat"><div class="k">每日上限</div><div class="v" id="statCap">300 <span>条</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card memory-overview-card">
+      <div class="card-h">记忆状态
+        <span class="right"><span class="chip green" id="ctxChip">记忆系统</span></span>
+      </div>
+      <div class="card-b">
+        <div class="memory-overview-grid">
+          <div class="memory-overview-stat"><b id="memoryFragments">—</b><span>记忆片段</span></div>
+          <div class="memory-overview-stat"><b id="memoryLinks">—</b><span>串线关联</span></div>
+          <div class="memory-overview-stat"><b id="memoryDiaries">—</b><span>日记</span></div>
+          <div class="memory-overview-stat"><b id="memoryDreams">—</b><span>梦境</span></div>
+        </div>
+        <div id="memoryLatest" class="memory-latest">正在读取记忆状态…</div>
+        <div class="row wrap" style="margin-top:10px">
+          <button class="btn sm" id="btnMemoryPage">🧠 打开记忆</button>
+          <button class="btn sm ghost" id="btnMemoryDiary">写昨天日记</button>
+          <button class="btn sm ghost" id="btnMemoryDream">做一次梦</button>
+        </div>
+        <details class="memory-context-details">
+          <summary>上下文注入设置</summary>
+          <div id="sourceRadios"></div>
+          <div class="sep"></div>
+          <div class="row wrap">
+            <span class="muted">注入</span>
+            <input type="number" id="inpMessages" value="12">
+            <span class="muted">条 · 摘要附带</span>
+            <input type="number" id="inpSummary" value="10">
+            <span class="muted">条</span>
+            <span class="chip" id="chipCompress">压缩阈值 30</span>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <span class="muted">人格</span>
+            <select id="selPersona"></select>
+            <span class="muted">规则</span>
+            <select id="selAgents"></select>
+          </div>
+          <div style="margin-top:10px; display:flex; justify-content:flex-end">
+            <button class="btn sm" id="btnSaveContext">保存上下文</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">行为</div>
+      <div class="card-b">
+        <div class="row wrap" style="gap:22px">
+          <label class="toggle"><input type="checkbox" id="tgDry"><span class="track"></span>试运行（只打印）</label>
+          <label class="toggle"><input type="checkbox" id="tgAuto"><span class="track"></span>意外退出自动重启</label>
+          <label class="toggle"><input type="checkbox" id="tgFriends"><span class="track"></span>好友私聊</label>
+        </div>
+        <div class="sep"></div>
+        <div class="row wrap">
+          <span class="muted">接话模式</span>
+          <select id="selMode" style="min-width:120px">
+            <option value="quiet">quiet</option>
+            <option value="natural">natural</option>
+            <option value="active">active</option>
+          </select>
+          <span class="muted" style="margin-left:14px">空闲等待</span>
+          <input type="number" id="inpWait" value="15">
+          <span class="muted">秒</span>
+          <span class="chip amber" id="chipCap" style="margin-left:14px">每日上限 300</span>
+          <span class="spacer"></span>
+          <button class="btn sm" id="btnSaveBehavior">保存行为</button>
+        </div>
+      </div>
+    </div>
+    <div id="pluginMainBottomWidgets" class="plugin-widget-zone"></div>
+  </div>
+
+  <!-- 右栏日志 -->
+  <div class="col">
+    <div id="pluginRightWidgets" class="plugin-widget-zone"></div>
+    <div class="card fill">
+      <div class="card-h">运行日志
+        <span class="right">
+          <select id="logGroup" class="log-group" title="选择要查看的群日志">
+            <option value="">全部日志</option>
+          </select>
+          <span class="chip" id="autoChip">自动滚动</span>
+          <button class="btn sm ghost" id="btnClearLog">清空</button>
+        </span>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+    <div id="pluginRightBottomWidgets" class="plugin-widget-zone"></div>
+  </div>
+</main>
+
+<section id="pageRelations" class="rel-page" hidden>
+  <div class="rel-head">
+    <div class="rel-title-wrap">
+      <div class="rel-title">关系网 <span class="rel-sub">「alphaV0.2.0」</span></div>
+      <div class="muted" id="relMeta">读取中…</div>
+    </div>
+    <span class="spacer"></span>
+    <select id="relScope" class="log-group" title="选择要聚焦的关系网">
+      <option value="">全部关系网</option>
+    </select>
+    <button class="btn sm ghost" id="btnRelReset">↺ 复位视角</button>
+    <button class="btn sm ghost" id="btnRelGen">✨ 生成跨群关系</button>
+    <button class="btn sm ghost" id="btnRelRefresh">↻ 重新读取</button>
+  </div>
+  <div class="rel-stage">
+    <canvas id="relCanvas"></canvas>
+    <div class="rel-hint" id="relHint">拖动旋转 · 滚轮缩放 · 悬停/聚焦查看关系</div>
+  </div>
+</section>
+
+<section id="pagePlugin" class="plugin-page" hidden>
+  <div class="plugin-page-head">
+    <div>
+      <div class="plugin-page-title" id="pluginPageTitle">插件页面</div>
+      <div class="plugin-page-sub" id="pluginPageSub">由插件贡献的独立标签页</div>
+    </div>
+    <button class="btn sm ghost" id="btnPluginPageClose">返回控制台</button>
+  </div>
+  <div id="pluginPageBody" class="plugin-page-body"></div>
+</section>
+
+<footer>
+  <span>wait <b id="fWait">15s</b></span>
+  <span>推理 <b id="fReason">off</b></span>
+  <span>联网 <b id="fWeb">fallback</b></span>
+  <span>试运行 <b id="fDry">关</b></span>
+  <span>今日 <b id="fCap">0 / 300</b></span>
+  <span style="flex:1"></span>
+  <span>万象阁 · 明镜台 「alphaV0.2.0」</span>
+</footer>
+
+<!-- 发指令弹窗 -->
+<div class="mask" id="maskInstruction">
+  <div class="dialog" style="width:min(700px, 92vw)">
+    <h3>发指令</h3>
+    <p>指令会进队列，由正在运行的 runner 执行。没启动进程时投递会失败。</p>
+    <textarea id="instrText" placeholder="比如：统计一下这周的考勤"></textarea>
+    <div class="row" style="margin-top:10px">
+      <span class="muted" id="instrPending"></span>
+      <span class="spacer"></span>
+      <button class="btn sm ghost" data-close="maskInstruction">关闭</button>
+      <button class="btn sm primary" id="btnSendInstruction">发送</button>
+    </div>
+    <div class="sep"></div>
+    <div class="muted" style="margin-bottom:6px">最近指令</div>
+    <div class="instr-list" id="instrList"></div>
+  </div>
+</div>
+
+<!-- 好友私聊 -->
+<div class="mask" id="maskFriends">
+  <div class="dialog" style="width:min(560px, 90vw)">
+    <h3>好友私聊</h3>
+    <p>勾选就接这个好友的私聊。私聊是一对一，每条都会回。保存后要重启 runner 生效。</p>
+    <div class="friend-list" id="friendList"></div>
+    <div class="friend-manual">
+      <input type="text" id="friendManual" placeholder="手动输入 QQ 号" maxlength="20">
+      <button class="btn sm ghost" id="btnFriendAdd">添加</button>
+      <button class="btn sm ghost" id="btnFriendReload">重新读取</button>
+    </div>
+    <p class="muted" id="friendHint" style="margin:8px 0 0"></p>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskFriends">关闭</button>
+      <button class="btn sm primary" id="btnFriendsSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 群要求 -->
+<div class="mask" id="maskReq">
+  <div class="dialog" style="width:min(780px, 92vw)">
+    <h3>群要求</h3>
+    <p id="reqHint">给某个群单独提要求，写进 prompt。改完保存，下一条消息就生效（不用重启）。</p>
+    <div class="req-wrap">
+      <div class="req-side">
+        <div class="req-list" id="reqList"></div>
+        <div class="req-manual">
+          <input type="text" id="reqManual" placeholder="手动输入群号" maxlength="20">
+          <button class="btn sm ghost" id="btnReqOpen">打开</button>
+        </div>
+      </div>
+      <div class="req-main">
+        <div class="req-title"><span id="reqTitle">选一个群</span>
+          <span class="muted" id="reqMeta"></span></div>
+        <textarea id="reqText" placeholder="比如：这个群说话稳重点，不发表情包。"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn sm ghost" id="btnReqClear">清空要求</button>
+      <span class="spacer"></span>
+      <button class="btn sm ghost" data-close="maskReq">关闭</button>
+      <button class="btn sm primary" id="btnReqSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 快捷回复 -->
+<div class="mask" id="maskQuick">
+  <div class="dialog" style="width:min(620px, 90vw)">
+    <h3>快捷回复</h3>
+    <p id="quickHint">群里发 /关键词 直接回内容，不经过模型。内容固定，这里只改关键词和语音模式。</p>
+    <div id="quickRows"></div>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskQuick">关闭</button>
+      <button class="btn sm primary" id="btnSaveQuick">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 修改配置（与 Tk 配置窗口等价，原窗口保留） -->
+<div class="mask" id="maskConfigWeb">
+  <div class="dialog" style="width:min(640px, 92vw)">
+    <h3>修改配置 <span class="muted" id="cfgName"></span></h3>
+    <p>保存后写本机 <code>config.ini</code> 和 <code>voice/config.ini</code>，部分项重启 runner 生效。原 Tk 配置窗口仍可单独运行 <code>setup_gui.pyw</code> 打开。</p>
+    <div class="cfg-body">
+      <div class="cfg-sec">
+        <div class="cfg-h">① Tulpa</div>
+        <label class="cfg-row"><span>Tulpa 地址</span><input type="text" id="cfgTulpaUrl" placeholder="http://127.0.0.1:7861"></label>
+        <div class="cfg-test"><button class="btn sm ghost" id="cfgTestTulpa">测试 Tulpa</button><span class="cfg-st" id="cfgStTulpa"></span></div>
+      </div>
+      <div class="cfg-sec">
+        <div class="cfg-h">② OneBot（接入后端）</div>
+        <label class="cfg-row"><span>后端</span><select id="cfgOnebotBackend">
+          <option value="napcat">NapCat</option>
+          <option value="manual">手工 OneBot</option>
+        </select></label>
+        <label class="cfg-row"><span>HTTP 地址</span><input type="text" id="cfgOnebotUrl" placeholder="http://127.0.0.1:3000"></label>
+        <label class="cfg-row"><span>WS 地址</span><input type="text" id="cfgOnebotWsUrl" placeholder="ws://127.0.0.1:3001"></label>
+        <label class="cfg-row"><span>HTTP token</span><input type="password" id="cfgOnebotToken"></label>
+        <label class="cfg-row"><span>WS token</span><input type="password" id="cfgOnebotWsToken"></label>
+        <label class="cfg-row"><span>NapCat 目录</span><input type="text" id="cfgNapcatDir" placeholder="C:\TulpaMCP\NapCat"></label>
+        <label class="cfg-row"><span>NapCat WebUI</span><input type="text" id="cfgNapcatWebui" placeholder="http://127.0.0.1:6099"></label>
+        <label class="cfg-row"><span>密码 MD5</span><input type="password" id="cfgNapcatPasswordMd5" placeholder="QQ 密码的 MD5，可留空"></label>
+        <label class="cfg-row"><span>QQ 密码</span><input type="password" id="cfgNapcatPassword" placeholder="没有 MD5 时填这里，可留空"></label>
+        <div class="cfg-hint" style="margin:2px 0 8px 92px;color:rgba(255,190,100,.55);font-size:11px">
+          密码用于 NapCat 密码/快速登录回退。MD5 优先；明文由程序内部转 MD5，不会写日志。保存配置后会自动部署并尝试快速/密码登录。
+        </div>
+        <div class="cfg-test"><button class="btn sm" id="btnNapcatDeploy">🚀 一键部署 NapCat</button><span class="cfg-st" id="cfgStNapcat"></span></div>
+        <div class="cfg-hint" style="margin:2px 0 8px 92px;color:rgba(255,190,100,.55);font-size:11px">
+          NapCat/手工模式：HTTP/WS 地址分别填；WS 端口不一定等于 HTTP+1。
+        </div>
+        <div class="cfg-test"><button class="btn sm ghost" id="cfgTestOnebot">测试 OneBot</button><span class="cfg-st" id="cfgStOnebot"></span></div>
+      </div>
+      <div class="cfg-sec">
+        <div class="cfg-h">③ 模型</div>
+        <label class="cfg-row"><span>API Key</span><input type="password" id="cfgApiKey"></label>
+        <label class="cfg-row"><span>推理强度</span><select id="cfgReasoning"><option value="off">off</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select></label>
+        <label class="cfg-row"><span>指令推理</span><select id="cfgReasoningIns"><option value="off">off</option><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select></label>
+        <label class="cfg-row"><span>联网</span><select id="cfgWebMode"><option value="off">关</option><option value="fallback">本地查不到再联网</option><option value="always">总是允许</option></select></label>
+        <div class="cfg-test"><button class="btn sm ghost" id="cfgTestLlm">测试模型</button><span class="cfg-st" id="cfgStLlm"></span></div>
+      </div>
+      <div class="cfg-sec">
+        <div class="cfg-h">④ 语音（/talk 与快捷语音）</div>
+        <label class="cfg-row"><span>语音合成</span><select id="cfgVoiceMode"><option value="auto">自动（有 Key 用 CosyVoice）</option><option value="edge">仅 Edge TTS</option><option value="off">关闭语音</option></select></label>
+        <label class="cfg-row"><span>百炼 Key</span><input type="password" id="cfgVoiceKey"></label>
+        <label class="cfg-row"><span>音色</span><input type="text" id="cfgVoiceName" placeholder="longanrou_v3"></label>
+        <label class="cfg-row"><span>语气</span><input type="text" id="cfgVoiceInstruct" placeholder="可留空，如：温柔、安抚"></label>
+        <div class="cfg-test"><button class="btn sm ghost" id="cfgTestVoice">测试语音</button><span class="cfg-st" id="cfgStVoice"></span></div>
+      </div>
+      <div class="cfg-sec">
+        <div class="cfg-h">⑤ 安全</div>
+        <label class="cfg-row"><span>试运行</span><input type="checkbox" id="cfgDryRun" style="width:auto;flex:none"> <span class="muted" style="font-size:11px">只打印，不发群</span></label>
+        <div class="cfg-row cfg-owners-row"><span>管理员 QQ</span>
+          <div class="owner-editor">
+            <div class="owner-chips" id="cfgOwners"></div>
+            <div class="owner-add">
+              <input type="text" id="cfgOwnerInput" placeholder="输入 QQ 号，回车或点添加">
+              <button class="btn sm ghost" id="btnOwnerAdd">＋ 添加</button>
+            </div>
+          </div>
+        </div>
+        <div class="muted cfg-hint">可以添加多个管理员；拥有私聊指令、群要求署名、/require 权限</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskConfigWeb">关闭</button>
+      <button class="btn sm primary" id="btnConfigSave">全部保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 内容预览 -->
+<div class="mask" id="maskPreview">
+  <div class="dialog" style="width:min(560px, 88vw)">
+    <h3 id="previewTitle">内容</h3>
+    <pre id="previewBody" style="max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.7 Consolas,monospace;margin:0"></pre>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskPreview">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 通用提示弹窗（群要求/好友/快捷回复暂未移植） -->
+<div class="mask" id="maskNotice">
+  <div class="dialog">
+    <h3 id="noticeTitle">提示</h3>
+    <p id="noticeBody"></p>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskNotice">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- NapCat 登录验证：QQ 要求验证码/新设备验证时弹窗 -->
+<div class="mask" id="maskNapcatVerify">
+  <div class="dialog">
+    <h3>需要完成 QQ 验证</h3>
+    <p id="napcatVerifyText">自动启动时检测到 QQ 验证。请在 NapCat 页面完成验证后重新检测。</p>
+    <label class="cfg-row" style="grid-template-columns:80px 1fr"><span>WebUI Token</span><input type="text" id="napcatVerifyToken" readonly style="font-family:Consolas,monospace"></label>
+    <div class="actions" style="flex-wrap:wrap">
+      <button class="btn sm ghost" id="btnNapcatVerifyCopy">复制 Token</button>
+      <button class="btn sm primary" id="btnNapcatVerifyOpen">复制 Token 并打开验证页</button>
+      <button class="btn sm" id="btnNapcatVerifyRetry">重新检测</button>
+      <button class="btn sm ghost" data-close="maskNapcatVerify">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 账号管理（放在所有 .mask 最后，保证 z-index 同为 50 时盖在最上层） -->
+<div class="mask" id="maskAccounts">
+  <div class="dialog" style="width:min(780px, 94vw)">
+    <h3>账号管理</h3>
+    <p>账号保存在 实例\accounts.ini；新加的号默认不自动启动</p>
+    <div class="friend-list acc-list" id="accList"></div>
+    <div class="acc-form">
+      <input type="text" id="accName" placeholder="账号名（也是目录名）" maxlength="24">
+      <input type="text" id="accQQ" placeholder="QQ 号（可留空）" maxlength="20">
+      <select id="accCopy"></select>
+      <button class="btn sm primary" id="btnAccAdd">添加账号</button>
+    </div>
+    <div class="muted acc-untracked" id="accUntracked"></div>
+    <div class="acc-foot">
+      <button class="btn sm ghost" id="btnAccImport">导入未登记目录</button>
+      <span class="spacer"></span>
+      <span class="muted acc-hint" id="accHint"></span>
+      <button class="btn sm ghost" data-close="maskAccounts">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 控制台对话：全屏沉浸式，不发送到 QQ -->
+<div class="mask chat-mask" id="maskChat">
+  <div class="chat-stage">
+    <canvas class="chat-fx" id="chatFx"></canvas>
+    <div class="chat-aurora a1"></div>
+    <div class="chat-aurora a2"></div>
+    <div class="chat-aurora a3"></div>
+    <div class="chat-floor"></div>
+    <div class="chat-scan"></div>
+    <div class="chat-vignette"></div>
+
+    <div class="chat-shell">
+      <header class="chat-top">
+        <div class="chat-brand">
+          <span class="brand-glyph">◈</span>
+          <div>
+            <div class="brand-kicker">MINGJINGTAI / LOCAL CONSOLE</div>
+            <h2>控制台对话</h2>
+          </div>
+        </div>
+        <div class="chat-top-right">
+          <div class="chat-live"><i></i><span>模型在线</span></div>
+          <div class="chat-clock" id="chatClock">--:--</div>
+          <button class="chat-icon-btn" id="btnChatClear">清空</button>
+          <button class="chat-icon-btn close" data-close="maskChat" title="关闭">✕</button>
+        </div>
+      </header>
+
+      <div class="chat-main">
+        <aside class="chat-side">
+          <div class="side-label">SESSION</div>
+          <div class="side-instance">
+            <b id="chatInstance">—</b>
+            <span>当前实例 · 本地会话</span>
+          </div>
+          <div class="side-sep"></div>
+          <div class="side-label">QUICK PROMPTS</div>
+          <button class="chat-chip" data-prompt="看看群里最近在聊什么">群里最近在聊什么</button>
+          <button class="chat-chip" data-prompt="总结一下今天群里的重点">总结今天的重点</button>
+          <button class="chat-chip" data-prompt="检查一下 NapCat 和群连接状态">检查连接状态</button>
+          <div class="side-sep"></div>
+          <div class="side-note">
+            独立上下文<br>
+            不经过 QQ 私聊<br>
+            支持工具调用
+          </div>
+          <div class="side-ornament">⌁</div>
+        </aside>
+
+        <section class="chat-conversation">
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-composer">
+            <div class="composer-glow"></div>
+            <div class="composer-inner">
+              <textarea id="chatInput" rows="1" placeholder="和实例对话…"></textarea>
+              <button class="chat-send" id="btnChatSend">
+                <span>发送</span><kbd>Ctrl ↵</kbd>
+              </button>
+            </div>
+            <div class="composer-hint">
+              <span>ENTER 换行</span>
+              <span>CTRL + ENTER 发送</span>
+              <span class="spacer"></span>
+              <span>LOCAL ONLY · NO QQ SEND</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 插件面板查看器：管理统一在系统插件「插件管理」页 -->
+<div class="mask" id="maskPlugins">
+  <div class="dialog plugin-dialog">
+    <h3>插件面板</h3>
+    <p id="pluginPanelsHint">正在读取插件…</p>
+    <div class="plugin-scroll">
+      <div id="pluginPanels" class="plugin-panels"></div>
+    </div>
+    <div class="actions">
+      <button class="btn sm ghost" data-close="maskPlugins">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script src="relations3d.js"></script>
+</body>
+</html>

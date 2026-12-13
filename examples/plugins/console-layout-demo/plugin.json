@@ -1,0 +1,188 @@
+{
+  "id": "console-layout-demo",
+  "name": "声明式布局示例",
+  "version": "0.1.0",
+  "description": "用 JSON 声明一个类似上下文设置的控制台布局。",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [],
+  "provides": [
+    "ui"
+  ],
+  "permissions": [
+    {
+      "scope": "read:config",
+      "reason": "读取布局配置",
+      "risk": "low"
+    },
+    {
+      "scope": "send:group",
+      "reason": "示例：需要用户授权后才能执行发送类动作",
+      "risk": "medium"
+    }
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "layout-demo",
+        "title": "上下文（声明式布局）",
+        "description": "这个面板完全由 plugin.json 的 layout 生成。",
+        "layout": [
+          {
+            "type": "section",
+            "title": "上下文",
+            "badge": "本地",
+            "children": [
+              {
+                "type": "radio",
+                "name": "context_source",
+                "value": "local",
+                "options": [
+                  {
+                    "value": "tulpa",
+                    "label": "全部从 Tulpa 读"
+                  },
+                  {
+                    "value": "both",
+                    "label": "两边都读，合并去重"
+                  },
+                  {
+                    "value": "tulpa+summary",
+                    "label": "近期读 Tulpa，更早读摘要"
+                  },
+                  {
+                    "value": "local",
+                    "label": "全部从本地读"
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "number",
+                    "name": "inject",
+                    "label": "注入",
+                    "value": 12,
+                    "suffix": "条",
+                    "min": 1,
+                    "max": 100
+                  },
+                  {
+                    "type": "number",
+                    "name": "summary_attach",
+                    "label": "摘要附带",
+                    "value": 10,
+                    "suffix": "条",
+                    "min": 0,
+                    "max": 100
+                  },
+                  {
+                    "type": "number",
+                    "name": "compress_threshold",
+                    "label": "压缩阈值",
+                    "value": 30,
+                    "min": 1,
+                    "max": 1000
+                  }
+                ]
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "select",
+                    "name": "persona",
+                    "label": "人格",
+                    "value": "管理员鲸鱼.md",
+                    "options": [
+                      "管理员鲸鱼.md",
+                      "温柔大姐姐鲸鱼.md",
+                      "默认.md"
+                    ]
+                  },
+                  {
+                    "type": "select",
+                    "name": "agents",
+                    "label": "规则",
+                    "value": "AGENTS.md",
+                    "options": [
+                      "AGENTS.md",
+                      "AGENTS-<QQ号>.md"
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "button",
+                "label": "保存偏好",
+                "action": "plugin_action",
+                "plugin_action": "layout_summary"
+              },
+              {
+                "type": "button",
+                "label": "测试权限动作",
+                "action": "plugin_action",
+                "plugin_action": "guarded",
+                "confirm": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "widgets": [
+      {
+        "id": "layout-main-widget",
+        "title": "主页面插件卡片",
+        "description": "这个卡片由 ui.widgets 插入中栏顶部。",
+        "placement": "main",
+        "layout": [
+          {
+            "type": "section",
+            "title": "快捷上下文",
+            "badge": "插件",
+            "children": [
+              {
+                "type": "radio",
+                "name": "quick_source",
+                "value": "local",
+                "options": [
+                  {
+                    "value": "local",
+                    "label": "全部从本地读"
+                  },
+                  {
+                    "value": "tulpa",
+                    "label": "全部从 Tulpa 读"
+                  }
+                ]
+              },
+              {
+                "type": "button",
+                "label": "应用",
+                "action": "plugin_action",
+                "plugin_action": "layout_summary"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tabs": [
+      {
+        "id": "layout-page",
+        "title": "布局示例",
+        "icon": "🧩",
+        "panel": "layout-demo"
+      }
+    ],
+    "theme": {
+      "vars": {
+        "--amber": "#ffcf70",
+        "--green": "#7ce0c3"
+      }
+    }
+  }
+}

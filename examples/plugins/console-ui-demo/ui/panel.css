@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #070d14;
+  color: #dce8f2;
+  font: 13px/1.7 "Microsoft YaHei UI", sans-serif;
+}
+
+.console-plugin-demo {
+  padding: 18px;
+  border: 1px solid rgba(255, 190, 100, .28);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(70, 190, 255, .12), transparent 45%),
+    linear-gradient(160deg, rgba(13, 26, 38, .96), rgba(3, 8, 13, .96));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.cp-kicker {
+  color: #6f8c9e;
+  font: 10px/1.4 Consolas, monospace;
+  letter-spacing: 2px;
+}
+
+h2 {
+  margin: 7px 0 10px;
+  color: #ffe0a8;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+p {
+  color: #a9bdca;
+}
+
+code {
+  color: #9fe0ff;
+  background: rgba(70, 160, 210, .12);
+  padding: 1px 5px;
+}
+
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.cp-card {
+  padding: 10px;
+  border: 1px solid rgba(255, 190, 100, .16);
+  background: rgba(3, 9, 14, .55);
+}
+
+.cp-card b {
+  display: block;
+  color: #8fdcff;
+  font: 11px/1.5 Consolas, monospace;
+  letter-spacing: 1px;
+}
+
+.cp-card span {
+  color: #7f99aa;
+  font-size: 11px;
+}
+
+.cp-foot {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 190, 100, .14);
+  color: #6f8c9e;
+  font-size: 11px;
+}

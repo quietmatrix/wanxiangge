@@ -1,0 +1,49 @@
+{
+  "id": "console-chat",
+  "name": "控制台对话",
+  "version": "0.1.0",
+  "description": "控制台 Markdown 对话入口",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [
+    "napcat-backend"
+  ],
+  "provides": [
+    "tools",
+    "ui"
+  ],
+  "permissions": [
+    "read"
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "console-chat-panel",
+        "title": "控制台对话",
+        "description": "控制台 Markdown 对话入口",
+        "layout": [
+          {
+            "type": "section",
+            "title": "控制台对话",
+            "badge": "P3 插件",
+            "children": [
+              {
+                "type": "text",
+                "name": "note",
+                "label": "状态",
+                "value": "控制台 Markdown 对话入口"
+              },
+              {
+                "type": "button",
+                "label": "查看状态",
+                "action": "plugin_action",
+                "plugin_action": "status"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

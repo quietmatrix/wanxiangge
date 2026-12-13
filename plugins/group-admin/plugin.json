@@ -1,0 +1,49 @@
+{
+  "id": "group-admin",
+  "name": "群管理",
+  "version": "0.1.0",
+  "description": "封装现有群管理工具：成员、禁言、踢人等",
+  "entry": "plugin.py",
+  "enabled": true,
+  "requires": [
+    "napcat-backend"
+  ],
+  "provides": [
+    "tools",
+    "ui"
+  ],
+  "permissions": [
+    "manage"
+  ],
+  "config": {},
+  "ui": {
+    "panels": [
+      {
+        "id": "group-admin-panel",
+        "title": "群管理",
+        "description": "封装现有群管理工具：成员、禁言、踢人等",
+        "layout": [
+          {
+            "type": "section",
+            "title": "群管理",
+            "badge": "P3 插件",
+            "children": [
+              {
+                "type": "text",
+                "name": "note",
+                "label": "状态",
+                "value": "封装现有群管理工具：成员、禁言、踢人等"
+              },
+              {
+                "type": "button",
+                "label": "查看状态",
+                "action": "plugin_action",
+                "plugin_action": "status"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

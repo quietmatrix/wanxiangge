@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>插件管理</title>
+</head>
+<body>
+  <div class="pm-wrap">
+    <div class="pm-head">
+      <div>
+        <div class="pm-kicker">SYSTEM PLUGIN</div>
+        <h1>插件管理</h1>
+        <p>安装、启停、配置、权限和日志</p>
+      </div>
+      <div class="pm-actions">
+        <button id="pmReloadAll" class="pm-btn ghost">全部重载</button>
+        <button id="pmLogs" class="pm-btn ghost">全部日志</button>
+      </div>
+    </div>
+
+    <div class="pm-install">
+      <input id="pmSource" type="text" placeholder="插件目录或 .zip 的本地路径">
+      <label><input id="pmReplace" type="checkbox"> 覆盖</label>
+      <button id="pmInstall" class="pm-btn primary">安装插件</button>
+    </div>
+
+    <div id="pmHint" class="pm-hint">正在读取插件…</div>
+    <div id="pmList" class="pm-list"></div>
+    <pre id="pmLog" class="pm-log" hidden></pre>
+  </div>
+</body>
+</html>

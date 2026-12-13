@@ -1,0 +1,86 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: #070d14;
+  color: #dce8f2;
+  font: 13px/1.6 "Microsoft YaHei UI", sans-serif;
+}
+.pm-wrap { max-width: 980px; margin: 0 auto; }
+.pm-head { display: flex; align-items: flex-start; gap: 12px; }
+.pm-kicker { color: #6f8c9e; font: 10px Consolas, monospace; letter-spacing: 2px; }
+h1 { margin: 4px 0 2px; color: #ffe0a8; font-size: 24px; font-weight: 500; letter-spacing: 2px; }
+p { margin: 0; color: #8299aa; font-size: 12px; }
+.pm-actions { margin-left: auto; display: flex; gap: 8px; }
+.pm-btn {
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 190, 100, .32);
+  background: rgba(255, 190, 100, .12);
+  color: #ffe0a8;
+  cursor: pointer;
+  font: 12px "Microsoft YaHei UI", sans-serif;
+}
+.pm-btn:hover { filter: brightness(1.15); }
+.pm-btn.primary { background: #ffbe64; color: #241506; border-color: #ffbe64; }
+.pm-btn.ghost { background: transparent; color: #9fb6c6; border-color: rgba(120, 165, 190, .24); }
+.pm-btn:disabled { opacity: .4; cursor: default; }
+.pm-install { display: flex; gap: 8px; align-items: center; margin: 16px 0 12px; }
+.pm-install input[type=text] {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  background: rgba(3, 9, 14, .8);
+  border: 1px solid rgba(120, 165, 190, .22);
+  color: #dce8f2;
+  font: 11px Consolas, monospace;
+}
+.pm-install label { color: #8ba4b5; font-size: 11px; white-space: nowrap; }
+.pm-hint { color: #7f99aa; font-size: 11px; margin: 8px 0 12px; }
+.pm-list { display: flex; flex-direction: column; gap: 10px; }
+.pm-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(100, 165, 200, .18);
+  background: linear-gradient(160deg, rgba(13, 26, 38, .86), rgba(4, 10, 16, .86));
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.pm-card-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.pm-card-head b { color: #ffe0a8; font-weight: 500; }
+.pm-meta { color: #6f8c9e; font: 10px Consolas, monospace; }
+.pm-badge { padding: 1px 6px; border: 1px solid rgba(100, 220, 165, .28); color: #8fe3bc; font: 10px Consolas, monospace; }
+.pm-badge.system { border-color: rgba(255, 190, 100, .4); color: #ffcf70; }
+.pm-buttons { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.pm-buttons .pm-btn { padding: 4px 8px; }
+.pm-config { margin-top: 9px; }
+.pm-config textarea {
+  width: 100%;
+  min-height: 54px;
+  resize: vertical;
+  padding: 6px 8px;
+  background: rgba(3, 9, 14, .82);
+  border: 1px solid rgba(120, 165, 190, .18);
+  color: #cfe0ec;
+  font: 11px/1.5 Consolas, monospace;
+}
+.pm-config .pm-btn { margin-top: 5px; }
+.pm-perms { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(100, 165, 200, .12); }
+.pm-perm { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 11px; }
+.pm-perm b { color: #9fe0ff; font: 11px Consolas, monospace; font-weight: 400; }
+.pm-perm span { color: #6f8c9e; }
+.pm-perm .pm-state { margin-left: auto; font: 10px Consolas, monospace; }
+.pm-state.on { color: #8fe3bc; }
+.pm-state.off { color: #d99a6a; }
+.pm-perm .pm-btn { padding: 2px 6px; font-size: 10px; }
+.pm-log {
+  margin-top: 12px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 9px;
+  border: 1px solid rgba(100, 165, 200, .16);
+  background: rgba(3, 9, 14, .8);
+  color: #9db6c8;
+  font: 10px/1.7 Consolas, monospace;
+  white-space: pre-wrap;
+}

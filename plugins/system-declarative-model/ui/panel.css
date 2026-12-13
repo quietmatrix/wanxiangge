@@ -1,0 +1,48 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 18px;
+  background: #070d14; color: #dce8f2;
+  font: 13px/1.6 "Microsoft YaHei UI", sans-serif;
+}
+.dm-wrap { max-width: 980px; margin: 0 auto; }
+.dm-kicker { color: #6f8c9e; font: 10px Consolas, monospace; letter-spacing: 2px; }
+h1 { margin: 4px 0; color: #ffe0a8; font-size: 24px; font-weight: 500; letter-spacing: 2px; }
+h2 { margin: 0 0 9px; color: #dff8ff; font-size: 14px; font-weight: 500; }
+p { color: #8299aa; margin: 0 0 14px; }
+.dm-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+section {
+  padding: 13px 14px;
+  border: 1px solid rgba(100, 165, 200, .18);
+  background: rgba(6, 14, 22, .7);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+textarea {
+  width: 100%; min-height: 260px; resize: vertical;
+  padding: 8px 9px; background: rgba(3, 9, 14, .82);
+  border: 1px solid rgba(120, 165, 190, .22); color: #dce8f2;
+  font: 11px/1.55 Consolas, monospace;
+}
+label { display: flex; flex-direction: column; gap: 5px; margin-bottom: 9px; color: #8ba4b5; font-size: 11px; }
+select, #dmInput {
+  padding: 7px 8px; background: rgba(3, 9, 14, .82);
+  border: 1px solid rgba(120, 165, 190, .22); color: #dce8f2;
+  font: 12px "Microsoft YaHei UI", sans-serif;
+}
+#dmInput { min-height: 120px; resize: vertical; }
+.dm-actions { display: flex; gap: 7px; margin-top: 8px; }
+.dm-btn {
+  padding: 7px 11px; cursor: pointer;
+  border: 1px solid rgba(255, 190, 100, .32);
+  background: rgba(255, 190, 100, .12); color: #ffe0a8;
+  font: 12px "Microsoft YaHei UI", sans-serif;
+}
+.dm-btn.primary { background: #ffbe64; color: #241506; border-color: #ffbe64; }
+.dm-btn.ghost { background: transparent; color: #9fb6c6; border-color: rgba(120, 165, 190, .24); }
+.dm-hint { margin-top: 7px; color: #7f99aa; font-size: 11px; }
+.dm-output {
+  min-height: 120px; max-height: 260px; overflow: auto;
+  margin: 10px 0 0; padding: 9px;
+  background: rgba(3, 9, 14, .82); border: 1px solid rgba(100, 165, 200, .16);
+  color: #bfe4d2; font: 11px/1.7 Consolas, monospace; white-space: pre-wrap;
+}
